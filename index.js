@@ -70,9 +70,34 @@ const oddJob = (arr) => {
 };
 
 const updateLanguage = (arr) => {
-  let newArr = arr.filter((el) => el.language === "JavaScript");
-  newArr.map((el) => (el.language = "ES6"));
-  return newArr;
+  return arr.map((el) => {
+    if (el.language === "JavaScript") {
+      return { ...el, language: "ES6" };
+    }
+    return el;
+  });
+};
+
+const orderedAlumni = (arr) => {
+  let sortedArr = [...arr];
+  sortedArr.sort((a, b) => b.age - a.age);
+  return sortedArr;
+};
+
+const averageAge = (arr) => {
+  let averageArr = [...arr];
+  return Math.round(
+    averageArr.reduce((curr, acc) => curr + acc.age, 0) / arr.length
+  );
+};
+
+const ninetiesBabies = (arr) => {
+  let filteredArr = [...arr].filter((el) => el.age > 25);
+  return filteredArr;
+};
+
+const allUseJavaScript = (arr) => {
+  return arr.every((item) => item.language === "JavaScript");
 };
 // Test the functions
 console.log("=== Testing with animals array (Questions 1-7) ===");
@@ -91,10 +116,10 @@ console.log("9. evenNumbers:", evenNumbers(numbers));
 console.log("\n=== Testing with alumni array (Questions 10-15) ===");
 console.log("10. oddJob:", oddJob(alumni));
 console.log("11. updateLanguage:", updateLanguage(alumni));
-// console.log("12. orderedAlumni:", orderedAlumni(alumni));
-// console.log("13. averageAge:", averageAge(alumni));
-// console.log("14. ninetiesBabies:", ninetiesBabies(alumni));
-// console.log("15. allUseJavaScript:", allUseJavaScript(alumni));
+console.log("12. orderedAlumni:", orderedAlumni(alumni));
+console.log("13. averageAge:", averageAge(alumni));
+console.log("14. ninetiesBabies:", ninetiesBabies(alumni));
+console.log("15. allUseJavaScript:", allUseJavaScript(alumni));
 
 // Export functions for testing
 module.exports = {
@@ -109,8 +134,8 @@ module.exports = {
   evenNumbers,
   oddJob,
   updateLanguage,
-  // orderedAlumni,
-  // averageAge,
-  // ninetiesBabies,
-  // allUseJavaScript,
+  orderedAlumni,
+  averageAge,
+  ninetiesBabies,
+  allUseJavaScript,
 };

@@ -241,82 +241,82 @@ describe("Higher Order Functions - Alumni Array (Questions 10-15)", () => {
     });
   });
 
-  // describe("12. orderedAlumni", () => {
-  //   test("should sort by age from oldest to youngest", () => {
-  //     const result = orderedAlumni(alumni);
-  //     for (let i = 0; i < result.length - 1; i++) {
-  //       expect(result[i].age).toBeGreaterThanOrEqual(result[i + 1].age);
-  //     }
-  //   });
+  describe("12. orderedAlumni", () => {
+    test("should sort by age from oldest to youngest", () => {
+      const result = orderedAlumni(alumni);
+      for (let i = 0; i < result.length - 1; i++) {
+        expect(result[i].age).toBeGreaterThanOrEqual(result[i + 1].age);
+      }
+    });
 
-  //   test("should not mutate the original array", () => {
-  //     const original = JSON.parse(JSON.stringify(alumni));
-  //     orderedAlumni(alumni);
-  //     expect(alumni).toEqual(original);
-  //   });
+    test("should not mutate the original array", () => {
+      const original = JSON.parse(JSON.stringify(alumni));
+      orderedAlumni(alumni);
+      expect(alumni).toEqual(original);
+    });
 
-  //   test("should return all alumni", () => {
-  //     const result = orderedAlumni(alumni);
-  //     expect(result.length).toBe(alumni.length);
-  //   });
-  // });
+    test("should return all alumni", () => {
+      const result = orderedAlumni(alumni);
+      expect(result.length).toBe(alumni.length);
+    });
+  });
 
-  // describe("13. averageAge", () => {
-  //   test("should return the average age rounded to nearest whole number", () => {
-  //     const result = averageAge(alumni);
-  //     // Calculate expected: (24 + 25 + 27 + 25 + 23 + 25 + 27) / 7 = 176 / 7 = 25.14... ≈ 25
-  //     expect(result).toBe(25);
-  //   });
+  describe("13. averageAge", () => {
+    test("should return the average age rounded to nearest whole number", () => {
+      const result = averageAge(alumni);
+      // Calculate expected: (24 + 25 + 27 + 25 + 23 + 25 + 27) / 7 = 176 / 7 = 25.14... ≈ 25
+      expect(result).toBe(25);
+    });
 
-  //   test("should handle rounding correctly", () => {
-  //     const testArray = [
-  //       { name: "A", age: 20 },
-  //       { name: "B", age: 30 },
-  //     ];
-  //     expect(averageAge(testArray)).toBe(25);
-  //   });
-  // });
+    test("should handle rounding correctly", () => {
+      const testArray = [
+        { name: "A", age: 20 },
+        { name: "B", age: 30 },
+      ];
+      expect(averageAge(testArray)).toBe(25);
+    });
+  });
 
-  // describe("14. ninetiesBabies", () => {
-  //   test("should return only objects where age is larger than 25", () => {
-  //     const result = ninetiesBabies(alumni);
-  //     result.forEach((obj) => {
-  //       expect(obj.age).toBeGreaterThan(25);
-  //     });
-  //   });
+  describe("14. ninetiesBabies", () => {
+    test("should return only objects where age is larger than 25", () => {
+      const result = ninetiesBabies(alumni);
+      result.forEach((obj) => {
+        expect(obj.age).toBeGreaterThan(25);
+      });
+    });
 
-  //   test("should not include objects with age 25 or less", () => {
-  //     const result = ninetiesBabies(alumni);
-  //     result.forEach((obj) => {
-  //       expect(obj.age).not.toBeLessThanOrEqual(25);
-  //     });
-  //   });
+    test("should not include objects with age 25 or less", () => {
+      const result = ninetiesBabies(alumni);
+      result.forEach((obj) => {
+        expect(obj.age).not.toBeLessThanOrEqual(25);
+      });
+    });
 
-  //   test("should return correct alumni", () => {
-  //     const result = ninetiesBabies(alumni);
-  //     const expected = alumni.filter((obj) => obj.age > 25);
-  //     expect(result.length).toBe(expected.length);
-  //     expect(result.map((obj) => obj.name).sort()).toEqual(
-  //       expected.map((obj) => obj.name).sort()
-  //     );
-  //   });
-  // });
+    test("should return correct alumni", () => {
+      const result = ninetiesBabies(alumni);
+      const expected = alumni.filter((obj) => obj.age > 25);
+      expect(result.length).toBe(expected.length);
+      expect(result.map((obj) => obj.name).sort()).toEqual(
+        expected.map((obj) => obj.name).sort()
+      );
+    });
+  });
 
-  // describe("15. allUseJavaScript", () => {
-  //   test("should return true if all objects use JavaScript", () => {
-  //     expect(allUseJavaScript(alumni)).toBe(true);
-  //   });
+  describe("15. allUseJavaScript", () => {
+    test("should return true if all objects use JavaScript", () => {
+      expect(allUseJavaScript(alumni)).toBe(true);
+    });
 
-  //   test("should return false if any object does not use JavaScript", () => {
-  //     const mixedArray = [
-  //       { name: "A", language: "JavaScript" },
-  //       { name: "B", language: "Python" },
-  //     ];
-  //     expect(allUseJavaScript(mixedArray)).toBe(false);
-  //   });
+    test("should return false if any object does not use JavaScript", () => {
+      const mixedArray = [
+        { name: "A", language: "JavaScript" },
+        { name: "B", language: "Python" },
+      ];
+      expect(allUseJavaScript(mixedArray)).toBe(false);
+    });
 
-  //   test("should return true for empty array", () => {
-  //     expect(allUseJavaScript([])).toBe(true);
-  //   });
-  // });
+    test("should return true for empty array", () => {
+      expect(allUseJavaScript([])).toBe(true);
+    });
+  });
 });
